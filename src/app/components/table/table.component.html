@@ -1,0 +1,79 @@
+<div id="table" class="py-5">
+  <div class="container">
+    <div class="table-box">
+      <div class="table-top">
+        <div class="table-title">
+          <i class="fa-solid fa-users"></i>
+          <div>
+            <h4>Students Are Registered</h4>
+            <p>All student information in one place</p>
+          </div>
+        </div>
+
+        <form class="search d-flex">
+          <input
+            class="form-control"
+            type="search"
+            name="search"
+            placeholder="Search for students..."
+            [(ngModel)]="studentsService.searchInput"
+          />
+          <button type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+      </div>
+
+      <div class="table-body">
+        <table class="table mb-0">
+          <thead class="text-center">
+            <tr>
+              <th>#</th>
+              <th>First Name</th>
+              <th>Last Name</th>
+              <th>Email</th>
+              <th>Age</th>
+              <th>Phone</th>
+              <th>Option</th>
+            </tr>
+          </thead>
+
+          <tbody class="text-center">
+            @for (student of StudentsAfterFilter(); track student.id) {
+              <tr>
+                <th>{{ student.id }}</th>
+                <th>{{ student.firstName }}</th>
+                <th>{{ student.lastName }}</th>
+                <th>{{ student.email }}</th>
+                <th>{{ student.age }}</th>
+                <th>{{ student.phone }}</th>
+                <th class="buttons m-auto text-center">
+                  <button
+                    class="action-btn edit-btn"
+                    (click)="studentsService.getEditedStudent(student)"
+                  >
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span>Edit</span>
+                  </button>
+
+                  <button class="action-btn remove-btn" (click)="removeStudent(student)">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>Remove</span>
+                  </button>
+                </th>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7" class="empty-data">
+                  <i class="fa-solid fa-user-graduate"></i>
+                  <h5>No Students Found</h5>
+                  <p>Student records will appear here after you added.</p>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

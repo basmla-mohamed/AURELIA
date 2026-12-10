@@ -1,1 +1,50 @@
-/* You can add global styles to this file, and also import other style files */
+body {
+  background: linear-gradient(135deg, #0e0a10, #1b1314, #1f0b11);
+}
+.add-popup {
+  border: 1px solid rgba(199, 150, 82, 0.4) !important;
+  border-radius: 22px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+  padding: 35px 25px;
+}
+
+.add-title {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.add-button {
+  padding: 12px 30px;
+  border-radius: 30px;
+  color: #1b1314 !important;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: 0.3s;
+}
+
+.add-button:hover {
+  box-shadow: 0 0 20px rgba(191, 150, 94, 0.4);
+  transform: translateY(-2px);
+}
+.delete-popup {
+  border: 1px solid rgba(191, 150, 94, 0.35);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9);
+}
+.des {
+  font-size: 12px;
+  color: #c1c1c1;
+}
+.delete-title {
+  font-family: serif;
+  letter-spacing: 2px;
+}
+
+.delete-confirm,
+.delete-cancel {
+  border-radius: 8px !important;
+  padding: 9px 30px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.5px;
+}

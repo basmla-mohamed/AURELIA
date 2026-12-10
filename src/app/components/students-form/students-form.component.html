@@ -1,0 +1,215 @@
+<section id="students" class="py-5">
+  <div class="container">
+    <div class="head text-center mb-5">
+      <span>KNOWLEDGE NOW</span>
+      <h2>
+        Register And Join
+        <span class="l">Us</span>
+      </h2>
+      <p>Enter student information to create a new record.</p>
+    </div>
+
+    <div class="form-box mx-auto">
+      <div class="form-header">
+        <i class="fa-solid fa-user-graduate"></i>
+        <div>
+          <h4>Students Registration</h4>
+          <p>Fill in your details below</p>
+        </div>
+      </div>
+
+      <form #studentForm="ngForm" ngForm (submit)="fireForm(studentForm)" class="position-relative">
+        @if (formType() === 'Edit') {
+          <button
+            type="button"
+            class="cancel-edit"
+            (click)="studentService.getEditedStudent(null)"
+            style="top: -120px; right: -7px"
+          >
+            <i class="fa-solid fa-arrow-rotate-left"></i>
+            <span>Cancel Editing</span>
+          </button>
+        }
+        <!--input that send on form but dont viewed on design-->
+        <!--we need id on editing condition only-->
+        @if (formType() === 'Edit') {
+          <input type="hidden" name="id" [ngModel]="studentService.studentForEdit()?.id" />
+        }
+        <div class="row row-gap-3">
+          <div class="col-12">
+            <label class="form-label">First Name :</label>
+
+            <div class="input-box">
+              <input
+                type="text"
+                class="form-control"
+                [class.is-invalid]="firstName.touched && firstName.invalid"
+                [class.is-valid]="firstName.touched && firstName.valid"
+                placeholder="Enter your first name"
+                [ngModel]="studentService.studentForEdit()?.firstName"
+                name="firstName"
+                #firstName="ngModel"
+                required
+                pattern="^[A-Za-z]+$"
+              />
+              <i class="fa-regular fa-user"></i>
+            </div>
+
+            @if (firstName.invalid && firstName.touched) {
+              @if (firstName.errors?.['required']) {
+                <p class="error">First name is required!</p>
+              } @else if (firstName.errors?.['pattern']) {
+                <p class="error">Please enter a valid first name!</p>
+              }
+            }
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Last Name :</label>
+
+            <div class="input-box">
+              <input
+                type="text"
+                class="form-control"
+                [class.is-invalid]="lastName.touched && lastName.invalid"
+                [class.is-valid]="lastName.touched && lastName.valid"
+                placeholder="Enter your last name"
+                [ngModel]="studentService.studentForEdit()?.lastName"
+                name="lastName"
+                #lastName="ngModel"
+                required
+                pattern="^[A-Za-z]+$"
+              />
+              <i class="fa-solid fa-user-plus"></i>
+            </div>
+
+            @if (lastName.invalid && lastName.touched) {
+              @if (lastName.errors?.['required']) {
+                <p class="error">Last name is required!</p>
+              } @else if (lastName.errors?.['pattern']) {
+                <p class="error">Please enter a valid last name!</p>
+              }
+            }
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Email Address :</label>
+
+            <div class="input-box">
+              <input
+                type="email"
+                class="form-control"
+                [class.is-invalid]="email.touched && email.invalid"
+                [class.is-valid]="email.touched && email.valid"
+                placeholder="student@example.com"
+                [ngModel]="studentService.studentForEdit()?.email"
+                name="email"
+                #email="ngModel"
+                required
+                email
+                (ngModelChange)="checkEmail($event)"
+              />
+              <i class="fa-solid fa-at"></i>
+            </div>
+            @if (emailExists) {
+              <p class="error">This email is already registered.</p>
+            }
+
+            @if (email.invalid && email.touched) {
+              @if (email.errors?.['required']) {
+                <p class="error">Email address is required!</p>
+              } @else if (email.errors?.['email']) {
+                <p class="error">Please enter a valid email address!</p>
+              }
+            }
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Age :</label>
+
+            <div class="input-box">
+              <input
+                type="number"
+                class="form-control"
+                [class.is-invalid]="age.touched && age.invalid"
+                [class.is-valid]="age.touched && age.valid"
+                placeholder="Enter your age"
+                [ngModel]="studentService.studentForEdit()?.age"
+                name="age"
+                #age="ngModel"
+                required
+                min="18"
+                max="100"
+              />
+              <i class="fa-solid fa-person-cane"></i>
+            </div>
+
+            @if (age.invalid && age.touched) {
+              @if (age.errors?.['required']) {
+                <p class="error">Age is required!</p>
+              } @else if (age.errors?.['min'] || age.errors?.['max']) {
+                <p class="error">Age must be between 18 and 100!</p>
+              }
+            }
+          </div>
+
+          <div class="col-12">
+            <label class="form-label">Phone Number :</label>
+
+            <div class="input-box">
+              <input
+                type="tel"
+                class="form-control"
+                [class.is-invalid]="phone.touched && phone.invalid"
+                [class.is-valid]="phone.touched && phone.valid"
+                placeholder="Enter your phone number"
+                [ngModel]="studentService.studentForEdit()?.phone"
+                name="phone"
+                #phone="ngModel"
+                required
+                pattern="^01[0125][0-9]{8}$"
+                (ngModelChange)="checkPhone($event)"
+              />
+              <i class="fa-solid fa-phone-volume"></i>
+            </div>
+            @if (phoneExists) {
+              <p class="error">This phone number is already registered.</p>
+            }
+
+            @if (phone.invalid && phone.touched) {
+              @if (phone.errors?.['required']) {
+                <p class="error">Phone number is required!</p>
+              } @else if (phone.errors?.['pattern']) {
+                <p class="error">Enter a valid phone number!</p>
+              }
+            }
+          </div>
+
+          <div class="col-12">
+            <div class="input-box w-100">
+              <button
+                type="submit"
+                class="btn-submit w-100 mt-2"
+                [disabled]="studentForm.invalid"
+                [ngClass]="{
+                  'btn-add': formType() === 'Add',
+                  'btn-edit': formType() === 'Edit',
+                }"
+              >
+                {{ formType() }}
+                @if (formType() === 'Add') {
+                  <i class="fa-solid fa-plus"></i>
+                }
+                @if (formType() === 'Edit') {
+                  <i class="fa-solid fa-pen-to-square"></i>
+                }
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <h1 class="main">AURELIA</h1>
+</section>
